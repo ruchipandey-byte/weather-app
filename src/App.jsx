@@ -11,12 +11,18 @@ export default function App() {
     if (!city) return;
 
     const res = await fetch(
-      `http://api.weatherapi.com/v1/forecast.json?key=${API_KEY}&q=${city}&days=5&aqi=yes`
+      // `https://api.weatherapi.com/v1/forecast.json?key=${API_KEY}&q=${city}&days=5&aqi=yes`
+      `https://api.weatherapi.com/v1/forecast.json?key=${API_KEY}&q=${city}&days=5&aqi=yes`
     );
 
     const data = await res.json();
     setWeather(data);
   };
+  const getBackground = (condition) => {
+  if(condition.includes("Rain")) return "rain";
+  if(condition.includes("Sunny")) return "sunny";
+  return "cloudy";
+};
 
 
 
@@ -26,7 +32,7 @@ export default function App() {
         <div className="cloud cloud1"></div>
         <div className="cloud cloud2"></div>
         
-        {/* LEFT MAIN WEATHER CARD */}
+      
         <div className="main-card">
           <div className="search">
             <input
@@ -69,7 +75,7 @@ export default function App() {
           )}
         </div>
 
-        {/* RIGHT FORECAST SECTION */}
+      
         <div className="forecast-section">
           {weather &&
             weather.forecast.forecastday.map((day, index) => (
@@ -86,3 +92,4 @@ export default function App() {
     </div>
   );
 }
+
